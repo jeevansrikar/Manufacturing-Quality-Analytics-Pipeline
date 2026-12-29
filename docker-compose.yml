@@ -1,0 +1,30 @@
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  environment:
+    CORE-SITE.XML_fs.defaultFS: hdfs://namenode:8020
+    HDFS-SITE.XML_dfs.replication: "1"
+    HDFS-SITE.XML_dfs.permissions.enabled: "false"
+    ENSURE_NAMENODE_DIR: /tmp/hadoop-hadoop/dfs/name
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870"]
+    volumes: ["./data:/data"]
+  datanode:
+    <<: *hadoop
+    command: ["hdfs", "datanode"]
+  spark:
+    image: apache/spark:3.5.1-python3
+    user: root
+    command: ["sleep", "infinity"]
+    volumes: [".:/app"]
+  hive:
+    image: apache/hive:4.0.0
+    environment:
+      SERVICE_NAME: hiveserver2
+    ports: ["10000:10000"]
+    volumes:
+      - ./conf/core-site.xml:/opt/hive/conf/core-site.xml
+      - ./sql:/sql
