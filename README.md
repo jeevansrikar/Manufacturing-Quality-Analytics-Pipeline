@@ -1,4 +1,4 @@
-# Manufacturing Quality Analytics (Bosch)
+﻿# Manufacturing Quality Analytics (Bosch)
 **Question:** which stations and routes should a quality team inspect first?
 
 `CSV -> HDFS -> PySpark (wide to long, checks) -> Parquet -> Hive / Spark SQL`
@@ -29,4 +29,14 @@
 - Timestamps are anonymised units.
 
 ## Results
-_Add your findings, row counts, runtime and a dashboard screenshot after running on real data._
+Sample: first 100,000 parts, 568 failures (0.57%).
+
+| Station | Parts | Failures | Failure rate | vs average |
+|---|---|---|---|---|
+| L3 S32 | 2,091 | 100 | 4.78% | 8.4x |
+| L1 S24 | 15,239 | 138 | 0.91% | 1.6x |
+| L2 S26 | 18,232 | 145 | 0.80% | 1.4x |
+
+**Recommendation:** inspect L3 S32 first. This is an association, not proof of cause.
+
+Longest average waits were before stations 28, 26, 38 and 27 (anonymised time units).
